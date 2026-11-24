@@ -1,0 +1,45 @@
+{
+  "url": "https://debasishpattanayak.com/Research",
+  "home": "https://debasishpattanayak.com",
+  "title": "Research Notes in Look-Compute-Move",
+  "titleMain": "Research Notes",
+  "titleSub": "in Look-Compute-Move",
+  "name": "Debasish Pattanayak",
+  "affiliation": "IIT Indore",
+  "tagline": "Distributed algorithms for robots and agents that move, on graphs and in the plane. Each entry has an explainer, the paper, and where it helps, a simulator that runs in the browser.",
+  "about": "I study what swarms of simple mobile robots and agents can compute together: how they gather, explore, disperse and form patterns, and how much failure they can tolerate.",
+  "links": [
+    {
+      "label": "debasishpattanayak.com",
+      "href": "https://debasishpattanayak.com"
+    },
+    {
+      "label": "Publications",
+      "href": "https://debasishpattanayak.com/publications.html"
+    },
+    {
+      "label": "Simulators",
+      "href": "https://debasishpattanayak.com/simulators.html"
+    },
+    {
+      "label": "DBLP",
+      "href": "https://dblp.uni-trier.de/pers/hd/p/Pattanayak:Debasish"
+    },
+    {
+      "label": "Scholar",
+      "href": "https://scholar.google.com/citations?user=E-jjx9gAAAAJ"
+    },
+    {
+      "label": "ORCID",
+      "href": "https://orcid.org/0000-0003-2862-2795"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/drdebmath"
+    }
+  ],
+  "published": [
+    "mobility-matters",
+    "mobility-matters-lean"
+  ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Notes in Look-Compute-Move · Debasish Pattanayak</title>
+<meta name="description" content="Distributed algorithms for robots and agents that move, on graphs and in the plane. Each entry has an explainer, the paper, and where it helps, a simulator that runs in the browser.">
+<meta name="author" content="Debasish Pattanayak">
+<link rel="canonical" href="https://debasishpattanayak.com/Research/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research Notes in Look-Compute-Move · Debasish Pattanayak">
+<meta property="og:description" content="Distributed algorithms for robots and agents that move, on graphs and in the plane. Each entry has an explainer, the paper, and where it helps, a simulator that runs in the browser.">
+<meta property="og:url" content="https://debasishpattanayak.com/Research/">
+<meta property="og:image" content="https://debasishpattanayak.com/Research/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/lmroman10-regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap"><div class="frame"><div class="inner">
+
+<header class="top">
+  <h1>Research Notes <em>in Look-Compute-Move</em></h1>
+  <p>Distributed algorithms for robots and agents that move, on graphs and in the plane. Each entry has an explainer, the paper, and where it helps, a simulator that runs in the browser.</p>
+  <div class="sc by"><a href="https://debasishpattanayak.com">Debasish Pattanayak</a></div>
+</header>
+<div class="count sc"><span>Contents</span><span class="right">2 entries · Nov 2026 <button class="theme" id="theme" type="button"><i></i><span>Dark</span></button></span></div>
+<nav class="index" aria-label="Contents"><a href="#e02"><i>02</i><span>Mobility Matters in Lean</span><small class="sc">Formalisation</small></a><a href="#e01"><i>01</i><span>Mobility Matters: A Living Survey of Open Problems</span><small class="sc">Living survey</small></a></nav>
+
+<div class="rest">
+  <section class="col w3" id="e02">
+    <a class="thumb" href="papers/mobility-matters-lean/"><span class="pic ground"><img class="figimg " src="papers/mobility-matters-lean/figures/ledger.svg" alt="A horizontal bar of 1412 generated obligations divided into five segments: 513 proved in the generated model, 64 proved in a restricted or weakened form, 8 refuted, 225 true only vacuously, and 602 stated only. A brace under the last four segments marks them as the gaps, 899 of 1412 obligations."></span></a>
+    <div class="sc kick">Formalisation · Lean 4</div>
+    <div class="head"><span class="no">02</span><h3><a href="papers/mobility-matters-lean/">Mobility Matters in Lean</a></h3></div>
+    <div class="sc">Debasish Pattanayak · 20 Nov 2026</div>
+    <p>Mobility Matters is a living survey of open problems on autonomous agents, robots and particles. This project states the models, the assumptions and the published results of the survey in Lean 4, proves what it can, and refutes or qualifies what does not hold as stated. The purpose is to find the gaps of the area and to fill them, and several questions that the survey lists as open are now answered.</p>
+    <p class="res"><b><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>513</mn></mrow><annotation encoding="application/x-tex">513</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">513</span></span></span></span></b> of 1412 generated obligations proved in Lean in the generated model of their variant.</p>
+    <div class="links"><a class="lk" href="papers/mobility-matters-lean/">Explainer</a> <span class="dot">·</span> <a class="lk" href="https://debasishpattanayak.com/mobility-matters/">The Mobility Matters survey</a></div>
+  </section>
+  <section class="col w3" id="e01">
+    <a class="thumb" href="papers/mobility-matters/"><span class="pic ground"><img class="figimg " src="papers/mobility-matters/figures/overview.svg" alt="Seven settings of the dispersion problem in three columns, each with its time lower bound and its best time. On the left are silent agents, asynchronous agents and crash faults. In the middle is the standard setting, an arbitrary graph with an arbitrary initial configuration. On the right are the rooted initial configuration, global communication, and rings and paths. Arrows lead from left to right, towards stronger assumptions. An arrow above says that algorithms carry over to stronger settings, and an arrow below says that lower bounds carry over to weaker settings."></span></a>
+    <div class="sc kick">Living survey · Open problems</div>
+    <div class="head"><span class="no">01</span><h3><a href="papers/mobility-matters/">Mobility Matters: A Living Survey of Open Problems</a></h3></div>
+    <div class="sc">Debasish Pattanayak · 18 Nov 2026</div>
+    <p>Mobility Matters is a public atlas of research problems in distributed computing by mobile entities: agents moving on graphs, robots in the plane, robots searching geometric domains, and programmable matter. The settings of each problem form a directed acyclic graph, in which algorithms carry over to stronger settings and lower bounds to weaker ones. For every setting the atlas records the proven lower bounds and what forces them, the paper that introduced the setting, the current best result, the gap between them, and the open questions.</p>
+    <p class="res"><b><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn></mrow><annotation encoding="application/x-tex">60</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">60</span></span></span></span></b> problems, with 426 settings and 772 papers, in version 2026-11-18.</p>
+    <div class="links"><a class="lk" href="papers/mobility-matters/">Explainer</a> <span class="dot">·</span> <a class="lk" href="papers/mobility-matters/paper.pdf">PDF</a> <span class="dot">·</span> <a class="lk" href="https://debasishpattanayak.com/mobility-matters/">Open the atlas</a> <span class="dot">·</span> <a class="lk" href="https://github.com/drdebmath/mobility-matters">Source repository</a></div>
+  </section>
+</div>
+<section class="about">
+  <div class="sc">About</div>
+  <p>I study what swarms of simple mobile robots and agents can compute together: how they gather, explore, disperse and form patterns, and how much failure they can tolerate.</p>
+  <div class="links"><a class="lk" href="https://debasishpattanayak.com">debasishpattanayak.com</a> <span class="dot">·</span> <a class="lk" href="https://debasishpattanayak.com/publications.html">Publications</a> <span class="dot">·</span> <a class="lk" href="https://debasishpattanayak.com/simulators.html">Simulators</a> <span class="dot">·</span> <a class="lk" href="https://dblp.uni-trier.de/pers/hd/p/Pattanayak:Debasish">DBLP</a> <span class="dot">·</span> <a class="lk" href="https://scholar.google.com/citations?user=E-jjx9gAAAAJ">Scholar</a> <span class="dot">·</span> <a class="lk" href="https://orcid.org/0000-0003-2862-2795">ORCID</a> <span class="dot">·</span> <a class="lk" href="https://github.com/drdebmath">GitHub</a></div>
+</section>
+</div></div></div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme");
+function show(){var d=r.dataset.theme==="dark";b.lastChild.textContent=d?"Light":"Dark";b.setAttribute("aria-label","Switch to "+(d?"light":"dark")+" mode")}
+b.onclick=function(){var d=r.dataset.theme==="dark";if(d)delete r.dataset.theme;else r.dataset.theme="dark";try{localStorage.setItem("theme",d?"light":"dark")}catch(e){}show()};show()})();
+</script>
+<script type="module" src="assets/sketch.js"></script>
+</body>
+</html>

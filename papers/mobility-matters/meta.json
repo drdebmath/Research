@@ -1,0 +1,42 @@
+{
+  "title": "Mobility Matters: A Living Survey of Open Problems on Autonomous Agents, Robots and Particles",
+  "display": "Mobility Matters: A Living Survey of Open Problems",
+  "headline": "An Atlas of What Is Known, What Is Tight and What Is Open for Mobile Agents, Robots and Particles",
+  "authors": [
+    "Debasish Pattanayak"
+  ],
+  "status": "Living survey",
+  "updated": "2026-11-18",
+  "tags": [
+    "Survey",
+    "Open problems",
+    "Mobile agents",
+    "Mobile robots",
+    "Programmable matter"
+  ],
+  "blurb": "Mobility Matters is a public atlas of research problems in distributed computing by mobile entities: agents moving on graphs, robots in the plane, robots searching geometric domains, and programmable matter. The settings of each problem form a directed acyclic graph, in which algorithms carry over to stronger settings and lower bounds to weaker ones. For every setting the atlas records the proven lower bounds and what forces them, the paper that introduced the setting, the current best result, the gap between them, and the open questions.",
+  "dek": "The atlas orders the settings of every problem by their assumptions, so that a reader sees for each setting the best lower bound, the best algorithm and the gap between them.",
+  "bound": "60",
+  "unit": "problems, with 426 settings and 772 papers, in version 2026-11-18",
+  "results": [
+    "The atlas covers four models: mobile agents on graphs, mobile robots in the plane, search in geometric domains, and programmable matter.",
+    "A setting is a set of assumptions, one value on each assumption axis of the model, and the settings of a problem form a directed acyclic graph in which each edge leads to a setting that assumes more.",
+    "An algorithm for weaker assumptions works under stronger ones, and a lower bound proved under stronger assumptions holds under weaker ones.",
+    "Every setting records the proven lower bounds and what forces them, the paper that introduced the setting, the current best result, the gap between them, and the open questions.",
+    "The atlas is maintained as a website and regenerated as a book from the same data, and readers contribute results and corrections, each of which is checked against the full text of the paper."
+  ],
+  "hero": "figures/overview.svg",
+  "heroAlt": "Seven settings of the dispersion problem in three columns, each with its time lower bound and its best time. On the left are silent agents, asynchronous agents and crash faults. In the middle is the standard setting, an arbitrary graph with an arbitrary initial configuration. On the right are the rooted initial configuration, global communication, and rings and paths. Arrows lead from left to right, towards stronger assumptions. An arrow above says that algorithms carry over to stronger settings, and an arrow below says that lower bounds carry over to weaker settings.",
+  "pdf": "paper.pdf",
+  "links": [
+    {
+      "label": "Open the atlas",
+      "href": "https://debasishpattanayak.com/mobility-matters/"
+    },
+    {
+      "label": "Source repository",
+      "href": "https://github.com/drdebmath/mobility-matters"
+    }
+  ],
+  "kind": "Living survey"
+}

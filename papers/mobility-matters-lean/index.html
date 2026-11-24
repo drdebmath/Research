@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formalising a Whole Research Area to Find Its Gaps and Fill Them · Explainer</title>
+<meta name="description" content="Every assumption of the survey becomes a definition and every published result becomes an obligation that a proof checker accepts or rejects, and the obligations that are rejected show where the area has gaps.">
+<meta name="author" content="Debasish Pattanayak">
+<link rel="canonical" href="https://debasishpattanayak.com/Research/papers/mobility-matters-lean/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formalising a Whole Research Area to Find Its Gaps and Fill Them · Explainer">
+<meta property="og:description" content="Every assumption of the survey becomes a definition and every published result becomes an obligation that a proof checker accepts or rejects, and the obligations that are rejected show where the area has gaps.">
+<meta property="og:url" content="https://debasishpattanayak.com/Research/papers/mobility-matters-lean/">
+<meta property="og:image" content="https://debasishpattanayak.com/Research/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/lmroman10-regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap"><div class="frame"><div class="inner">
+
+<nav class="crumbs sc"><span><a href="https://debasishpattanayak.com">Debasish Pattanayak</a> / <a href="../../">Research Notes</a> / No. 02</span><span class="right">Ongoing formalisation · updated 20 Nov 2026 <button class="theme" id="theme" type="button"><i></i><span>Dark</span></button></span></nav>
+<header class="art-head">
+  <div>
+    <div class="sc kicker">Formalisation · Lean 4 · Mobile agents · Mobile robots</div>
+    <h1>Formalising a Whole Research Area to Find Its Gaps and Fill Them</h1>
+    <p class="dek">Every assumption of the survey becomes a definition and every published result becomes an obligation that a proof checker accepts or rejects, and the obligations that are rejected show where the area has gaps.</p>
+    <div class="sc">Debasish Pattanayak · 20 Nov 2026 · 6 min read</div>
+    <div class="links"><a class="lk" href="https://debasishpattanayak.com/mobility-matters/">The Mobility Matters survey</a></div>
+  </div>
+  <aside class="glance"><div class="sc">At a glance</div><ul><li>The models, the assumptions and the published results of the survey are stated in Lean 4 with Mathlib: 336 of the 426 variants of the survey have a generated model, and the results, lower bounds, optimality claims and open questions give 1412 generated obligations.</li><li>Of these obligations, 513 are proved in the generated model, 64 are proved only in a restricted or weakened form, 8 are refuted, 225 are true only vacuously, and 602 are stated only or not yet tracked.</li><li>The formalisation found implications that the survey's order on assumptions does not show, a condition that holds for every instance, hidden assumptions, and records that do not hold as stated.</li><li>A question that the survey lists as open is answered and proved in Lean: three oblivious robots with visibility one cannot explore a ring of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">n\ge 7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span> nodes perpetually under SSYNC.</li><li>In an independent audit, 815 of 1929 survey records are checked against their source papers.</li></ul></aside>
+</header>
+<nav class="toc" aria-label="Sections"><span class="sc">In this explainer</span><a href="#s1"><i>1</i>What a formalisation of a survey is</a><a href="#s2"><i>2</i>Why every published result is formalised</a><a href="#s3"><i>3</i>What the formalisation has found</a><a href="#s4"><i>4</i>The ledger</a><a href="#s5"><i>5</i>An open question, answered</a><a href="#s6"><i>6</i>What is not formalised yet</a><a href="#s7"><i>7</i>How the work is organised and checked</a></nav>
+<article class="prose">
+<p><em>Mobility Matters</em> is a living survey of open problems on autonomous agents, robots and particles. It records four models: mobile agents on graphs, mobile robots in the plane, search in geometric domains, and programmable matter. For each problem it records the variants, their assumptions, the published results and the open questions. <em>Mobility Matters in Lean</em> writes the same content a second time, in a language in which a computer checks every statement and every proof.</p>
+
+<aside class="note"><b>Lean and Mathlib</b> Lean is a programming language for mathematics: a definition or a theorem is written in a file, and Lean checks that every name exists, every expression has the right type and every proof is complete. Mathlib is the library of mathematics for Lean, on which this project builds. A proof that Lean accepts depends only on the definitions and on the axioms that it uses.</aside>
+
+<h2 id="s1">What a formalisation of a survey is</h2>
+
+<p>An <em>assumption</em> is a definition. The <em>order</em> between two assumptions of one axis is a theorem: if the survey says that one value assumes less than another, then Lean has to prove the implication. A <em>problem</em> is a specification, which says what an execution has to achieve. A <em>published result</em> is an obligation: a proposition which says that some algorithm with the stated measures meets the goal in every instance, or that no algorithm with less of a measure does.</p>
+
+<p>The obligations are generated from the data of the survey, and each of them takes the assumptions of its own variant as a hypothesis, so that a claim made for one variant cannot be used for another. At present 336 of the 426 variants of the survey have a generated model, and the survey gives 1412 generated obligations. An obligation is only a statement, and its proof is a separate piece of work.</p>
+
+<figure class="wide"><img class="figimg" src="figures/pipeline.svg" alt="A diagram. A survey record, audited against its source paper, generates a Lean obligation over the model of its variant. The obligation has four possible outcomes: proved, proved in a restricted form, refuted, and true only vacuously. Each outcome leads to a consequence: the record stands in this model; the missing assumption or the lost part of the bound is named; a corrected statement or a new theorem; the statement or the model is repaired."><figcaption>From a record of the survey to an entry of the ledger.</figcaption></figure>
+
+<h2 id="s2">Why every published result is formalised</h2>
+
+<p>The author states the reason in one sentence: “The reason behind formalizing the entire research is to find gaps and fill them.” A gap is hard to see in prose and easy to see in a formal statement. An implication between two assumptions which nobody wrote down, an assumption which a proof uses silently, a condition which every instance satisfies, a bound which is recorded without its exception, and a question which is listed as open although an answer follows from a known theorem are all gaps of this kind. In Lean each of them appears as a concrete event: a theorem that the survey does not state, a hypothesis that has to be added before a proof is accepted, or an obligation whose negation is proved.</p>
+
+<blockquote class="pull">An obligation that Lean does not accept as stated shows where the statement has a gap.</blockquote>
+
+<p>To fill a gap means to replace the statement by one that Lean accepts: a corrected record with its missing precondition, a theorem under an assumption that is now named, or a new theorem that answers a question. Hence the project covers the whole area and not a selection of results, and the ledger has a row for every obligation, including the rows that are not proved.</p>
+
+<h2 id="s3">What the formalisation has found</h2>
+
+<p>The names of the Lean theorems are in brackets.</p>
+
+<ul>
+<li><b>Missing implications.</b> On the topology axis the survey places <em>tree</em>, <em>grid</em> and <em>hypercube</em> on the same level as <em>bipartite</em>, as alternatives. Every tree, every grid and every hypercube is bipartite (<em>IsTreeTopology.isBipartite</em>, <em>IsGrid.isBipartite</em>, <em>IsHypercube.isBipartite</em>), so algorithms for bipartite graphs carry over to these classes.</li>
+<li><b>A vacuous condition.</b> The condition of the value <em>homonymous</em>, <span class="nb"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi mathvariant="normal">∣</mi><mo stretchy="false">{</mo><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">1\le|\{\mathrm{id}(a)\}|\le k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mopen">{</span><span class="mord"><span class="mord mathrm">id</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)}</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>,</span> holds for every labelling of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> agents.</li>
+<li><b>A hidden assumption.</b> The implication from crash faults to weak Byzantine faults needs crashed agents to keep reporting their true identifier (<em>CrashFaults.weakByzantine</em>, hypothesis <em>hrep</em>).</li>
+<li><b>A record without its exception.</b> The survey records that three robots suffice for terminating exploration of a grid by oblivious robots. Three robots fail on the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> grid, so Lean proves the negation of the generated row (<em>GridTwoByTwo.result_grid_false</em>). The record is now restated on the class of all grids except the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> and the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> grid, and this restated row is not yet proved.</li>
+</ul>
+
+<h2 id="s4">The ledger</h2>
+
+<p>The ledger gives every generated obligation one status. The counts are those of 20 November 2026.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Status</th><th>Obligations</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><b>Proved</b></td><td>513</td><td>The generated obligation is proved over the generated model of its variant.</td></tr>
+<tr><td>Proved in a restricted or weakened form</td><td>64</td><td>The proof covers a sub-family, a relaxation, another model, or a weakened bound.</td></tr>
+<tr><td>Refuted</td><td>8</td><td>The negation of the generated row is proved.</td></tr>
+<tr><td>True only vacuously</td><td>225</td><td>The row holds only because no algorithm of the model meets the goal. It does not count.</td></tr>
+<tr><td>Stated only, or not yet tracked</td><td>602</td><td>There is no proof yet.</td></tr>
+<tr><td><b>Total</b></td><td>1412</td><td></td></tr>
+</tbody>
+</table></div>
+
+<p>The counts are rows and not independent results: 140 of the 513 proved rows are optimality rows derived from an upper and a lower bound. Moreover, “proved” means proved in the generated model, and it does not mean that the model has been compared with the paper. That comparison is a separate audit of each record's statement, model and assumptions against its source, and 815 of 1929 survey records have passed it. Finally, a refuted row is not always an error of a paper: the eight refuted rows include records that lost a precondition, as in the grid example above.</p>
+
+<figure class="wide"><img class="figimg" src="figures/families.svg" alt="Four pairs of bars, one pair for each model. Mobile agents on graphs: 296 of 759 obligations proved, 590 of 1070 records audited. Mobile robots in the plane: 51 of 298 and 44 of 395. Search in geometric domains: 163 of 264 and 165 of 327. Programmable matter: 3 of 91 and 16 of 137."><figcaption>The ledger and the audit for the four models of the survey.</figcaption></figure>
+
+<h2 id="s5">An open question, answered</h2>
+
+<p>The survey lists the following question as open. Can three oblivious robots with visibility <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\varphi=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">φ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> explore a ring perpetually under the SSYNC or the ASYNC scheduler, or are two colours necessary? A robot sees its own node and its two neighbours and counts the robots on each of them. In each round the SSYNC scheduler, which is an adversary, activates some of the robots, and it must activate every robot infinitely often. It was known that three robots with two colours can explore under ASYNC, and that three robots with one colour can under FSYNC, where all robots are activated in every round.</p>
+
+<figure class="wide"><img class="figimg" src="figures/ring.svg" alt="Three rings of ten nodes. Left, the start: a tower of two robots and one robot on the next node. Middle, under FSYNC all three robots move and the group advances by one node. Right, under SSYNC only the single robot is activated and steps away; the tower and the robot are then two nodes apart, nobody moves again, and a node on the far side of the ring is never visited."><figcaption>An algorithm that explores a ring under FSYNC and fails under SSYNC. A robot beside a tower steps away from it, and a tower beside a robot steps towards it. (c) If only the single robot is activated, then no robot sees another robot afterwards.</figcaption></figure>
+
+<div class="result"><b>Theorem (<em>Hand.no_perpetual_exploration</em>).</b> Let <span class="nb"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">n\ge7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>.</span> For every algorithm for three oblivious robots with visibility one and every starting configuration on a ring of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> nodes, there is a fair SSYNC execution in which the robots occupy at most six nodes. Hence some node is never visited, and two colours are necessary.</div>
+
+<p>The proof by hand sorts every configuration into one of six shapes and gives, for each shape, a short sequence of activations that ends in a loop. The Lean file follows this proof lemma by lemma. The proof uses only the three standard axioms <em>propext</em>, <em>Classical.choice</em> and <em>Quot.sound</em>.</p>
+
+<p>The project also records what the theorem does not say. Rings of five and six nodes are covered only by an exhaustive search which Lean does not check, and on four nodes some algorithms work. The transfer from SSYNC to a native ASYNC model is not formalised. Moreover, for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n\ge9</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">9</span></span></span></span> the result already follows from Theorem 14 of Ooshita and Tixeuil (2022), although that paper does not state the consequence.</p>
+
+<p>Further questions are answered in the 148 research reports of the project, which count 17 open questions solved out of 43 attacked. One more answer is the following.</p>
+
+<div class="result"><b>Theorem (<em>RingCrash.no_perpetual_exploration</em>).</b> If up to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> robots may crash, then <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f+2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> oblivious robots with visibility one cannot explore a ring of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>10</mn><mo stretchy="false">(</mo><mi>f</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n\ge10(f+2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">10</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span></span> nodes perpetually under FSYNC. Hence the optimal number of robots needs at least two colours.</div>
+
+<p>Not every answer of a report is a Lean theorem: 18 results have a Lean proof, and the other answers are proofs by hand.</p>
+
+<h2 id="s6">What is not formalised yet</h2>
+
+<p>Most of the work remains. There are 602 obligations without a proof, and 639 of the 2045 entries of the survey have no generated obligation at all. Of the 324 assumptions of the survey, 171 have a tagged Lean definition. More than half of the survey records still wait for their audit. The generated models have known defects: in the model of agents on graphs, for example, the time measure is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> when no uniform bound exists.</p>
+
+<h2 id="s7">How the work is organised and checked</h2>
+
+<p>The library builds with no <em>sorry</em>, which is the keyword of Lean for a missing proof. Labels are withdrawn when a check fails: a refutation audit on 24 October 2026 withdrew six labels that had problems of scope or used placeholders. Reports are read by a second agent, whose verdict is a referee report of its own, and there are 43 of them so far.</p>
+
+</article>
+<section class="endnote">
+  <div class="sc">Read the full paper</div>
+  <p>Mobility Matters in Lean — Debasish Pattanayak</p>
+  <div class="links big"><a class="lk" href="https://debasishpattanayak.com/mobility-matters/">The Mobility Matters survey</a></div>
+  <div class="cite"><div class="sc">Cite</div><pre class="bib">@unpublished{pattanayak2026mobility,
+  author = {Debasish Pattanayak},
+  title  = {Mobility Matters in Lean},
+  year   = {2026},
+  note   = {Ongoing formalisation},
+  url    = {https://debasishpattanayak.com/Research/papers/mobility-matters-lean/}
+}</pre></div>
+</section>
+<nav class="pn" aria-label="Other entries"><a href="../mobility-matters/"><small class="sc">Older · No. 01</small><span>Mobility Matters: A Living Survey of Open Problems</span></a><span></span></nav>
+</div></div></div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById("theme");
+function show(){var d=r.dataset.theme==="dark";b.lastChild.textContent=d?"Light":"Dark";b.setAttribute("aria-label","Switch to "+(d?"light":"dark")+" mode")}
+b.onclick=function(){var d=r.dataset.theme==="dark";if(d)delete r.dataset.theme;else r.dataset.theme="dark";try{localStorage.setItem("theme",d?"light":"dark")}catch(e){}show()};show()})();
+</script>
+<script type="module" src="../../assets/sketch.js"></script>
+</body>
+</html>

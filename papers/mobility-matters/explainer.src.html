@@ -1,0 +1,74 @@
+<p>Suppose that you want to know how fast a team of mobile agents can solve some problem, and whether the question is still open. The answer is rarely in one paper. One paper assumes synchronous rounds, another assumes that the agents start at one node, and a third allows some of them to crash. Thus the results on one problem are scattered over many sets of assumptions, and it is hard to tell which of them are comparable, which bound is the best one, and what remains open.</p>
+
+<p><em>Mobility Matters</em> is a public atlas that puts these results in order. It covers distributed computing by mobile entities: agents moving on graphs, robots in the plane, robots searching geometric domains, and programmable matter. Version 2026-11-18 contains 60 problems, 426 settings and 772 papers.</p>
+
+<h2>A setting is a set of assumptions</h2>
+
+<p>Each of the four models declares its <em>assumption axes</em>, for example timing, faults, communication and identifiers. Every axis is a scale. Level 0 assumes nothing on that axis, which is the most hostile environment the axis allows: asynchronous agents, silent agents, strong Byzantine faults. Each higher level is a stronger assumption, which makes a problem easier. Values on the same level, such as ring, tree and grid, are alternatives that do not imply each other.</p>
+
+<figure><img class="figimg" src="figures/axes.svg" alt="Four rows of boxes joined by arrows from left to right. Faults: any faults, at most weak Byzantine faults, at most crash faults, no faults. Communication: no communication, local, h-hop, global. Identifiers: anonymous, homonymous, distinct IDs. Timing: asynchronous, synchronous. The leftmost box of each row is level 0 and is dashed."><figcaption>Four of the twelve assumption axes of the model <em>mobile agents on graphs</em>, with the short names that the atlas uses. Level 0 (dashed) assumes nothing on the axis.</figcaption></figure>
+
+<p>A <em>setting</em> of a problem is a set of assumptions: one value on every axis. The setting that assumes nothing comes first, and each edge leads to a setting that assumes more. Assumptions on different axes are independent, so a setting can have several parents, and the settings of a problem form a directed acyclic graph. The atlas then derives what carries over.</p>
+
+<blockquote class="pull">An algorithm designed for weaker assumptions works under stronger ones, and a lower bound proved under stronger assumptions holds under weaker ones.</blockquote>
+
+<h2>An example: dispersion</h2>
+
+<p>In the <em>dispersion</em> problem, $k \le n$ agents are placed on the nodes of a connected graph with $n$ nodes and $m$ edges, and they must reach a configuration in which every node hosts at most one agent. The atlas marks one setting of each problem as the standard setting, in which the problem is normally studied. For dispersion, the agents of the standard setting have unique identifiers, the graph is arbitrary and anonymous, the rounds are synchronous, communication is local (agents at the same node communicate), there are no faults, and the agents know nothing about the graph.</p>
+
+<figure class="wide"><img class="figimg" src="figures/overview.svg" alt="Seven settings of dispersion in three columns with their time bounds. Silent agents, asynchronous agents and crash faults lead to the standard setting, which leads to the rooted initial configuration, global communication, and rings and paths."><figcaption>Seven of the 25 settings of dispersion. Each box shows the first time lower bound and the best time that the atlas records for the setting. Here $\Delta$ is the maximum degree, and the identifiers of silent agents are in $[0,L]$. Each arrow leads to a setting that assumes more.</figcaption></figure>
+
+<p>The table shows what the atlas records for the time, in rounds, in four of these settings.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Setting</th><th>Lower bound</th><th>What forces it</th><th>Best result</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Silent agents (no communication)</td><td>$\Omega(k+\log L)$</td><td>timing is the only channel</td><td>$O(k\log L+k^2\log\Delta)$</td><td>gap</td></tr>
+<tr><td>Crash faults</td><td>$\Omega(k)$</td><td>distance</td><td>$O(\min(m,k\Delta))$</td><td>gap</td></tr>
+<tr><td>Arbitrary graph, arbitrary initial configuration (standard)</td><td>$\Omega(k)$</td><td>distance</td><td>$O(k)$</td><td>tight</td></tr>
+<tr><td>Global communication</td><td>$\Omega(k)$</td><td>distance</td><td>$O(k)$</td><td>tight</td></tr>
+</tbody>
+</table></div>
+
+<p>In the standard setting, the lower bound $\Omega(k)$ is forced by distance: the instance is a path with all $k$ agents on one endpoint. The atlas records that Augustine and Moses Jr. introduced the problem with time $O(mn)$ for $k=n$ agents that know $n$ and $m$, and that the current best result, by Kshemkalyani, Kumar, Molla, Pattanayak and Sharma, takes $O(k)$ rounds with $O(\log(k+\Delta))$ bits of memory per agent. Hence the time is tight. The memory is not: the lower bound is $\Omega(\log k)$, and one open question of this setting is whether $O(\log k)$ bits, independent of $\Delta$, are enough while keeping $O(k)$ time.</p>
+
+<p>The example also shows both directions of the order. The best result recorded with global communication is the algorithm of the standard setting, and the atlas calls its bound inherited. In the other direction, the lower bound recorded for crash faults is the fault-free bound, and the atlas notes that no crash-specific lower bound is known. The open question of that setting is: is $O(k)$ time achievable with crash faults, or does fault tolerance cost a factor of $\Delta$? For silent agents, the lower bound was proven on rings and hence holds for arbitrary graphs. There the question is whether $O(k+\log L)$ is achievable, as it is on rings.</p>
+
+<aside class="note"><b>Fine print</b> Knowledge that only a particular algorithm needs, such as "knows $k$", is recorded on the result and does not make a new setting. For example, the best algorithm for silent agents is recorded for a rooted configuration, in which all agents start on one node. Hence a result that carries over may bring extra assumptions with it, and the atlas lists them on the page of the result.</aside>
+
+<h2>What a setting records</h2>
+
+<div class="result"><b>Per setting.</b> The proven lower bounds and what forces them, the paper that introduced the setting, the current best result, the gap between them, and the open questions.</div>
+
+<p>Every lower bound names its <em>bottleneck</em>, a two- or three-word name for what forces the bound, such as "distance", "symmetry breaking" or "timing is the only channel". The gap is a status for each complexity measure: <em>tight</em> if the upper and lower bounds match asymptotically, <em>near</em> if the gap is at most polylogarithmic, <em>gap</em> if it is polynomial, <em>unknown</em> if there is no non-trivial lower bound or no algorithm, and <em>impossible</em> if the setting is provably unsolvable.</p>
+
+<figure class="wide"><img class="figimg" src="figures/dispersion-graph.svg" alt="A directed acyclic graph of the 25 settings of dispersion, drawn from weaker assumptions on the left to stronger assumptions on the right. Strong Byzantine agents lead to weak Byzantine agents, then to crash faults, then to the standard setting. Asynchronous agents, silent agents, directed graphs and dynamic graphs also lead to the standard setting, which leads to rooted configurations, trees, grids, rings and global communication. Eleven settings are shaded because their time is tight."><figcaption>All 25 settings of dispersion and the 32 edges between them, computed from the assumptions in the data of the atlas. An arrow from one setting to another means that the second makes every assumption of the first, and no catalogued setting lies in between. The website shows this order in the graph view of the problem.</figcaption></figure>
+
+<h2>Four models</h2>
+
+<p>The atlas is organised as model, problem family, problem and settings. The 60 problems belong to six families.</p>
+
+<figure><img class="figimg" src="figures/models.svg" alt="Bars for the four models. Mobile agents on graphs: 26 problems, 210 settings. Mobile robots in the plane: 16 problems, 91 settings. Search in geometric domains: 6 problems, 93 settings. Programmable matter: 12 problems, 32 settings."><figcaption>The number of problems and of settings in each of the four models, counted from the data of version 2026-11-18.</figcaption></figure>
+
+<ul>
+<li><b>Mobile agents on graphs.</b> Memory-bounded agents move along the edges of a port-labelled graph. Examples are exploration, dispersion, rendezvous and black hole search.</li>
+<li><b>Mobile robots in the plane.</b> Anonymous point robots repeat Look–Compute–Move cycles. Examples are gathering and pattern formation.</li>
+<li><b>Search in geometric domains.</b> Robots with unit speed search a line, rays, a disk or a polygon for a target or an exit. Examples are linear search and evacuation.</li>
+<li><b>Programmable matter.</b> Particles with constant memory on the triangular lattice must form a shape or elect a leader.</li>
+</ul>
+
+<p>Every problem opens with a first look for newcomers: a plain-language explanation, a simple algorithm with its analysis, and the main impossibility. Eleven essays, called perspectives, connect the problems across models.</p>
+
+<h2>How it is kept correct and current</h2>
+
+<p>A setting is marked <em>verified</em> only after its bounds are checked against the full text of the paper, that is, its model, its assumptions and its theorems, and not only the abstract. The other settings are marked <em>draft</em>. In version 2026-11-18, 390 of the 426 settings are verified. The atlas states that Claude (Anthropic) was used in cataloguing the problems and that the maintainer reviews the content.</p>
+
+<p>A search for new papers runs every week. Versions are dated, and the changelog says what changed in each one. For example, version 2026-11-18 records two preprints with $O(\log n/\log\log n)$-competitive algorithms for online exploration of weighted graphs, which improve on the $O(\log n)$ of the nearest-neighbour rule from 1977. The lower bound is still 4, and whether a constant ratio is possible stays open.</p>
+
+<p>The website and the book, which is the PDF linked below, are built from the same data.</p>
+
+<h2>How to use it and how to contribute</h2>
+
+<p>A reader can start from a problem and follow its settings, or pick a model and some assumptions on the Explore page to see what is known there. For each problem, the atlas then shows the algorithms of the closest weaker settings and the lower bounds of the closest stronger ones.</p>
+
+<p>Readers who find a mistake, a missing result or a missing problem can open an issue in the source repository. A submission is accepted only after the result is checked against the full text of the paper, and everyone whose issue leads to a change is listed in the acknowledgements of the website and the book. The text and the data are under the licence CC BY 4.0. The atlas asks to be cited as a whole, and for a result it asks readers to cite the paper that it gives for that result.</p>

@@ -1,0 +1,36 @@
+{
+  "title": "Mobility Matters in Lean",
+  "headline": "Formalising a Whole Research Area to Find Its Gaps and Fill Them",
+  "authors": [
+    "Debasish Pattanayak"
+  ],
+  "status": "Ongoing formalisation",
+  "updated": "2026-11-20",
+  "tags": [
+    "Formalisation",
+    "Lean 4",
+    "Mobile agents",
+    "Mobile robots",
+    "Open problems"
+  ],
+  "blurb": "Mobility Matters is a living survey of open problems on autonomous agents, robots and particles. This project states the models, the assumptions and the published results of the survey in Lean 4, proves what it can, and refutes or qualifies what does not hold as stated. The purpose is to find the gaps of the area and to fill them, and several questions that the survey lists as open are now answered.",
+  "dek": "Every assumption of the survey becomes a definition and every published result becomes an obligation that a proof checker accepts or rejects, and the obligations that are rejected show where the area has gaps.",
+  "bound": "513",
+  "unit": "of 1412 generated obligations proved in Lean in the generated model of their variant",
+  "results": [
+    "The models, the assumptions and the published results of the survey are stated in Lean 4 with Mathlib: 336 of the 426 variants of the survey have a generated model, and the results, lower bounds, optimality claims and open questions give 1412 generated obligations.",
+    "Of these obligations, 513 are proved in the generated model, 64 are proved only in a restricted or weakened form, 8 are refuted, 225 are true only vacuously, and 602 are stated only or not yet tracked.",
+    "The formalisation found implications that the survey's order on assumptions does not show, a condition that holds for every instance, hidden assumptions, and records that do not hold as stated.",
+    "A question that the survey lists as open is answered and proved in Lean: three oblivious robots with visibility one cannot explore a ring of $n\\ge 7$ nodes perpetually under SSYNC.",
+    "In an independent audit, 815 of 1929 survey records are checked against their source papers."
+  ],
+  "hero": "figures/ledger.svg",
+  "heroAlt": "A horizontal bar of 1412 generated obligations divided into five segments: 513 proved in the generated model, 64 proved in a restricted or weakened form, 8 refuted, 225 true only vacuously, and 602 stated only. A brace under the last four segments marks them as the gaps, 899 of 1412 obligations.",
+  "links": [
+    {
+      "label": "The Mobility Matters survey",
+      "href": "https://debasishpattanayak.com/mobility-matters/"
+    }
+  ],
+  "kind": "Formalisation"
+}
