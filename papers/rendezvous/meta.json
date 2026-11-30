@@ -1,0 +1,66 @@
+{
+  "title": "Almost Optimal Deterministic Rendezvous in Anonymous Graphs",
+  "display": "Almost Optimal Deterministic Rendezvous",
+  "headline": "The Time of Deterministic Rendezvous Is $n^4$, up to a Logarithmic Factor",
+  "authors": [
+    "Debasish Pattanayak"
+  ],
+  "status": "arXiv:2611.37095",
+  "arxiv": "2611.37095",
+  "primaryClass": "cs.DC",
+  "updated": "2026-11-27",
+  "tags": [
+    "Rendezvous",
+    "Mobile agents",
+    "Anonymous graphs",
+    "Lower bounds"
+  ],
+  "blurb": "Two mobile agents with distinct labels have to meet at a node of an unknown anonymous graph with $n$ nodes. The best published bounds on the time of deterministic rendezvous were $\\Omega(n^2)$ and $\\widetilde O(n^5b)$, where $b$ is the length of the shorter label. The paper closes the gap between the exponents $2$ and $5$ up to a logarithmic factor: $\\Omega(n^4)$ from below and $O(n^4\\log n+n^2b)$ from above, with no knowledge of the graph and for any delay.",
+  "dek": "The gap between the exponents $2$ and $5$ in the time of deterministic rendezvous has been open for almost twenty years, and this paper closes it up to a logarithmic factor.",
+  "bound": "\\Omega(n^4)",
+  "unit": "rounds in the worst case, against $O(n^4\\log n+n^2b)$ for agents that know nothing and any delay",
+  "results": [
+    "For every $n\\ge12$, any deterministic rendezvous algorithm and any two distinct labels, there is a graph of size $n$ and diameter at most $7$ on which the agents do not meet during the first $L(n)-1$ rounds, where $L(n)=\\binom q2\\binom{q-1}2=(1-o(1))\\,n^4/1024$ and $q=\\lfloor n/4\\rfloor$, and one agent traverses at least $L(n)$ edges, even if they start simultaneously and know $n$ and both labels.",
+    "A bound of the same order holds for every $n\\ge20$ on graphs in which both the diameter and the initial distance between the agents are equal to $7$.",
+    "There is a deterministic algorithm whose agents know nothing about the graph or about the other label and meet within $O(n^4\\log n+n^2b)$ rounds after the start of the later agent, for any delay, where $b$ is the length of the shorter label.",
+    "For every even $n\\ge6$ (and odd $n$ divisible by $3$) and every $b\\ge3$, some two labels of length $b$ need $\\Omega(n^2b/\\log n)$ rounds at initial distance $3$, so the term $n^2b$ is also tight up to $O(\\log n)$.",
+    "The lower bound carries over to gathering of $k\\ge2$ agents, $\\Omega(n^4/k^4)$; to asynchronous rendezvous cost; to sparse regular graphs, $\\Omega(m^2)$; and to single-agent exploration and treasure hunt, $(1-o(1))\\,n^4/64$. A reduction also gathers every team in $O(n^4\\log n+n^2b)$ rounds."
+  ],
+  "abstract": "Two mobile agents, starting from different nodes of an unknown network, have to meet at a node. The network is modelled as a connected graph with $n$ nodes. The nodes are unlabelled, and the ports at each node are numbered locally. The agents have distinct positive integer labels, move in synchronous rounds, have unlimited memory and computational power, and learn the port by which they enter a node. What is the minimum time of deterministic rendezvous in arbitrary graphs? The best published lower bound, $\\Omega(n^2)$, is due to Dessmark et al. [2006]. The best published upper bound, $\\widetilde O(n^5b)$, where $b$ is the length of the shorter label, is due to Ta-Shma and Zwick [2014] and was announced in 2007. We close the gap between the exponents $2$ and $5$ up to a logarithmic factor. We first show that, for every $n\\ge12$, any algorithm and any two distinct labels, there is a graph with $n$ nodes on which rendezvous takes at least $(1-o(1))\\,n^4/1024$ rounds, and one of the agents has to traverse the same number of edges. The lower bound holds even if the agents start simultaneously and know $n$ and both labels. A bound of the same order holds on graphs in which the diameter and the initial distance between the agents are both seven. On the other hand, we give an algorithm with which the agents meet within $O(n^4\\log n+n^2b)$ rounds after the start of the later agent. Its agents know nothing about the graph or about the other label, and they start with an arbitrary delay. Hence, for $b=O(n^2)$, the two bounds differ only by a factor $O(\\log n)$. We also prove that, for every even $n$ and every $b\\ge3$, some two labels of length $b$ need $\\Omega(n^2b/\\log n)$ rounds. The lower bound carries over to gathering algorithms that also gather teams of two agents, to the cost of asynchronous rendezvous, and to one agent that has to explore the graph.",
+  "hero": "figures/splice.svg",
+  "heroAlt": "Two boxes side by side, the parts P1 and P2. Each part is a two-sheet cover of a clique from which one edge in sheet 1 is removed. Two dashed edges join the ends of the removed edges across the parts. Agent 1 starts at the node (0,0) of the left part and agent 2 at the node (0,0) of the right part.",
+  "figures": [
+    {
+      "file": "figures/ports.svg",
+      "caption": "The cyclic port labelling of the clique $K_q$, whose nodes are $0,\\dots,q-1$. (a) The clique $K_5$. At node $0$, port $p$ (blue) belongs to the edge that leads to node $p$. At the other end, the same edge has port $5-p$ (orange). The ports at the other nodes are numbered by the same rule. (b) In general, port $p$ at node $v$ leads to node $v+p$ modulo $q$. Hence an agent that takes port $p$ always enters by port $q-p$, and the port by which it enters gives it no information."
+    },
+    {
+      "file": "figures/cover.svg",
+      "caption": "A two-sheet cover. (a) The base is the clique $K_4$ with the cyclic port labelling. The signing $\\sg$ has the value $1$ on the edge $\\{0,3\\}$ (dashed) and the value $0$ on the other five edges. (b) The cover $C_\\sg$ has two nodes $(v,0)$ and $(v,1)$ for every node $v$ of the base. The nodes $(v,0)$ form sheet $0$, and the nodes $(v,1)$ form sheet $1$. Each node is drawn above its projection. An edge with $\\sg=0$ has one copy inside each sheet. The two copies of the edge $\\{0,3\\}$ go from one sheet to the other. Every node has the same ports as its projection. The blue arrows show the walk of the word $(2,1,1)$, with the port taken in each round. In the base the walk from node $0$ returns to node $0$. In the cover the walk from $(0,0)$ visits the same projections, but its last move traverses a copy of $\\{0,3\\}$. Hence it changes its sheet and ends at $(0,1)$, above its starting node. The agent observes the same degrees and ports in both graphs."
+    },
+    {
+      "file": "figures/splice.svg",
+      "caption": "The graph on which the agents do not meet. Each part is a two-sheet cover of a clique from which one edge is removed. A node is shown with its projection and its sheet. The dotted edges are the removed copies, in sheet $1$, of the hidden edges $\\{u_1,v_1\\}$ and $\\{u_2,v_2\\}$. The dashed edges are the two new edges. Agent $j$ traverses only the copy of $\\{u_j,v_j\\}$ in sheet $0$, so it never leaves part $P_j$."
+    },
+    {
+      "file": "figures/trial.svg",
+      "caption": "The two ways in which the algorithms use the labels. (a) In a trial, each agent executes a sequence of blocks that depends on its key. In a walking block the agent simulates $2h$ steps of the random walk, and in a waiting block it stays. The orange frames mark the blocks in which one agent walks and the other agent stays. In each of them the walking agent reaches the other agent with probability at least $\\frac12$. The agents start the trial in the same round, so their blocks are aligned. (b) In Algorithm Tape, each agent repeats padded transitions of four rounds. It stays for two rounds and then executes Procedure Transition. Here the delay is $5$. The earlier agent is at one node from round $8$ to round $10$, after two transitions. The later agent is at one node from round $9$ to round $11$, after one transition. The two intervals overlap (orange frame). Hence, if the two transitions lead the agents to the same node, then the agents meet."
+    },
+    {
+      "file": "figures/windows.svg",
+      "caption": "Algorithm Windows (not to scale). (a) Stage $i$ consists of a waiting period and an active period. In the active period the agent first explores the graph for the bound $N_i$. Then it executes a frame, in which it simulates a random walk in $2T_i$ free rounds. The orange marks at the bottom are the inserted closed explorations, which interrupt the other instructions. The wide marks are explorations for a large bound, and the narrow marks are the shorter and more frequent explorations for smaller bounds. (b) If the delay is large, then some window (orange frame) lies in a waiting period of one agent and contains a complete closed exploration of the other agent. The exploring agent visits the node of the waiting agent. (c) If the delay $\\tau$ is small, then both agents execute the frame of the same stage, and the two frames overlap (orange frame). The rows of the two labels are chosen so that the two walks meet in the overlap."
+    }
+  ],
+  "pdf": "paper.pdf",
+  "links": [
+    {
+      "label": "arXiv",
+      "href": "https://arxiv.org/abs/2611.37095"
+    }
+  ],
+  "macros": {
+    "\\sg": "\\sigma",
+    "\\Ft": "\\mathbb F_2"
+  },
+  "feature": true
+}

@@ -205,7 +205,32 @@ const crumbs = (p, here) => `
 function bibtex(p) {
   if (!p.authors?.length) return "";
   const key = p.authors.at(-1).split(" ").at(-1).toLowerCase() + p.updated.slice(0, 4) + p.id.split("-")[0];
-  const b = `@unpublished{${key},\n  author = {${p.authors.join(" and ")}},\n  title  = {${p.bibTitle ?? plain(p.title)}},\n  year   = {${p.updated.slice(0, 4)}},\n  note   = {${p.venue || p.status || "Manuscript"}},\n  url    = {${site.url}/${p.dir}/}\n}`;
+  const year = p.updated.slice(0, 4);
+  if (p.arxiv) {
+    const paper = [
+      `@misc{${key},`,
+      `  author        = {${p.authors.join(" and ")}},`,
+      `  title         = {${p.bibTitle ?? plain(p.title)}},`,
+      `  year          = {${year}},`,
+      `  eprint        = {${p.arxiv}},`,
+      `  archivePrefix = {arXiv},`,
+      ...(p.primaryClass ? [`  primaryClass  = {${p.primaryClass}},`] : []),
+      `  url           = {https://arxiv.org/abs/${p.arxiv}}`,
+      `}`
+    ].join("\n");
+    const post = [
+      `@misc{${key}-post,`,
+      `  author       = {${site.name}},`,
+      `  title        = {${p.headline ?? plain(p.title)}},`,
+      `  year         = {${year}},`,
+      `  howpublished = {${site.title}},`,
+      `  note         = {Explainer, updated ${fmtDate(p.updated)}},`,
+      `  url          = {${site.url}/${p.dir}/}`,
+      `}`
+    ].join("\n");
+    return `<div class="cite"><div class="sc">Cite the paper</div><pre class="bib">${esc(paper)}</pre><div class="sc">Cite this post</div><pre class="bib">${esc(post)}</pre></div>`;
+  }
+  const b = `@unpublished{${key},\n  author = {${p.authors.join(" and ")}},\n  title  = {${p.bibTitle ?? plain(p.title)}},\n  year   = {${year}},\n  note   = {${p.venue || p.status || "Manuscript"}},\n  url    = {${site.url}/${p.dir}/}\n}`;
   return `<div class="cite"><div class="sc">Cite</div><pre class="bib">${esc(b)}</pre></div>`;
 }
 

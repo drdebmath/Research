@@ -140,7 +140,14 @@ figcaption{font-size:.86em;color:var(--mute);font-style:italic;margin-top:10px;t
 .prose ul,.prose ol{padding-left:1.3em;margin-top:0;margin-bottom:1em}
 .prose li{margin-bottom:.45em}
 .prose li::marker{color:var(--accent)}
-.prose a{color:var(--accent)}
+.prose a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+.prose a:hover{color:var(--blue)}
+.prose a[href^="https://debasishpattanayak.com/mobility-matters/#/references/"],
+.prose a[href^="https://doi.org/"],
+.prose a[href^="https://arxiv.org/"]{color:var(--blue)}
+.prose a[href^="https://debasishpattanayak.com/mobility-matters/#/references/"]:hover,
+.prose a[href^="https://doi.org/"]:hover,
+.prose a[href^="https://arxiv.org/"]:hover{color:var(--accent)}
 .prose figure{margin-top:2em;margin-bottom:2em;text-align:center}
 .prose figure img{width:100%;max-height:520px;object-fit:contain}
 .prose figure.wide{max-width:1040px}
@@ -159,6 +166,7 @@ figcaption{font-size:.86em;color:var(--mute);font-style:italic;margin-top:10px;t
 .endnote{border-top:3px double var(--ink);padding:26px 28px 30px;text-align:center}
 .cite{max-width:760px;margin:26px auto 0;text-align:left}
 .cite .bib{margin-top:6px}
+.cite .bib + .sc{margin-top:18px}
 .endnote p{font-size:1.2em;margin:6px auto 12px;max-width:760px;text-wrap:balance}
 
 
