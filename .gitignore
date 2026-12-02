@@ -4,5 +4,4 @@ node_modules/
 # Not published: papers not listed in site.json "published", and the layout mock-ups
 papers/collaborative-mapping/
 papers/digraph-exploration/
-papers/gray-hole/
 designs/

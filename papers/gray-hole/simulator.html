@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-Agent Ring Route</title>
+<script>
+(function(){
+  var r = document.documentElement;
+  if (new URLSearchParams(location.search).get("embed") === "1") r.classList.add("embed");
+  function syncTheme() {
+    var dark = false;
+    try {
+      if (window.parent && window.parent !== window && window.parent.document) {
+        dark = window.parent.document.documentElement.dataset.theme === "dark";
+      } else {
+        dark = localStorage.getItem("theme") === "dark";
+      }
+    } catch (e) {
+      try { dark = localStorage.getItem("theme") === "dark"; } catch (e2) {}
+    }
+    if (dark) r.dataset.theme = "dark"; else delete r.dataset.theme;
+  }
+  syncTheme();
+  window.__syncTheme = syncTheme;
+})();
+</script>
+<style>
+  @font-face{font-family:"LM Roman";src:url(../../assets/fonts/lmroman10-regular.otf) format("opentype");font-display:swap}
+  @font-face{font-family:"LM Roman";src:url(../../assets/fonts/lmroman10-italic.otf) format("opentype");font-style:italic;font-display:swap}
+  @font-face{font-family:"LM Roman";src:url(../../assets/fonts/lmroman10-bold.otf) format("opentype");font-weight:700;font-display:swap}
+  @font-face{font-family:"LM Roman Caps";src:url(../../assets/fonts/lmromancaps10-regular.otf) format("opentype");font-display:swap}
+
+  :root {
+    --bg: #faf7f0; --fg: #1c1a17; --muted: #6a6357; --line: #b9c6d8; --node: #fffdf8;
+    --home: #ebe2c6; --visited: #dfeee4; --meet: #f6e7b2;
+    --a: #1d4477; --b: #8a2b1d; --c: #007a5a; --accent: #8a2b1d;
+    --serif: "LM Roman","Latin Modern Roman","CMU Serif",Georgia,serif;
+    --caps: "LM Roman Caps","LM Roman",Georgia,serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #16140f; --fg: #ece6d8; --muted: #a79e8c; --line: rgba(143,176,220,.32); --node: #1e1b14;
+    --home: #473f28; --visited: #21372a; --meet: #4c411f;
+    --a: #7bb0ee; --b: #e3906f; --c: #4ec99e; --accent: #e3906f;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; background: var(--bg); color: var(--fg);
+               font: 16px/1.45 var(--serif); }
+  html.embed, html.embed body { background: transparent; overflow: hidden; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 18px 40px; width: 100%; }
+  html.embed main { max-width: 100%; padding: 0; }
+  html.embed h1, html.embed p.lead, html.embed .stat, html.embed .note { display: none; }
+  h1 { font-weight: 400; font-size: 1.75rem; line-height: 1.15; margin: 0 0 6px; }
+  p.lead { color: var(--muted); font-style: italic; margin: 0 0 18px; max-width: 68ch; }
+  p.lead a { color: var(--a); }
+
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: center; width: 100%; }
+  .panel { min-width: 0; width: 100%; }
+  html:not(.embed) .panel { border: 1px solid var(--line); padding: 14px 16px; background: var(--node); }
+  html.embed .panel.right { border-left: 1px solid var(--line); padding-left: 20px; }
+
+  svg { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
+  .controls { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; margin: 8px auto 6px; max-width: 360px; }
+  button { font: 14px/1.2 var(--caps); letter-spacing: .05em; padding: 5px 10px; border: 1px solid var(--line);
+           background: transparent; color: var(--fg); cursor: pointer; flex-shrink: 0; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); cursor: pointer; }
+  .bar { text-align: center; font-size: 14.5px; color: var(--muted); margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
+  .bar b { font-weight: 700; color: var(--fg); }
+  .legend { display: flex; gap: 10px 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); justify-content: center; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+
+  .stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; font-size: 15px; margin: 0 0 12px; }
+  .stat dt { color: var(--muted); font-family: var(--caps); font-size: .85em; letter-spacing: .05em; }
+  .stat dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .tablebox { max-height: 360px; overflow: auto; width: 100%; -webkit-overflow-scrolling: touch; }
+  html.embed .tablebox { max-height: 396px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: center; white-space: nowrap; }
+  th { font-family: var(--caps); font-weight: 400; letter-spacing: .05em; font-size: .84em; color: var(--muted);
+       border-bottom: 1px solid var(--fg); position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  html:not(.embed) th { background: var(--node); }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: rgba(29,68,119,.06); }
+  tbody tr.cur td { background: var(--meet); }
+  .note { color: var(--muted); font-style: italic; font-size: 14.5px; margin: 12px 0 0; }
+  .move { font-weight: 700; }
+
+  @media (max-width: 720px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    html.embed .panel.right { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 12px; }
+    svg { max-width: 280px; }
+    html.embed .tablebox { max-height: 220px; }
+    th, td { padding: 3px 4px; font-size: 13.5px; }
+  }
+  @media (max-width: 480px) {
+    th:nth-child(2), td:nth-child(2) { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Route of three honest agents on a ring of size 10</h1>
+  <p class="lead">The quiet schedule of the slowed three-agent chain protocol (from
+  <a href="https://arxiv.org/abs/2611.38443">arXiv:2611.38443</a>). Every step lasts <i>T</i> = <i>n</i> = 10 rounds, and at most one agent traverses one edge in the
+  last round of a step. The page shows the route with no gray hole, step by step.</p>
+
+  <div class="wrap">
+    <div class="panel left">
+      <svg id="ring" viewBox="0 0 420 420" role="img" aria-label="Ring with ten nodes and three agents"></svg>
+      <div class="controls">
+        <button id="prev" type="button" aria-label="Previous step">◀</button>
+        <button id="play" type="button">Play</button>
+        <button id="next" type="button" aria-label="Next step">▶</button>
+        <input id="slider" type="range" min="0" value="0" aria-label="Step">
+      </div>
+      <div class="bar" id="bar"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--a)"></span>A</span>
+        <span><span class="dot" style="background:var(--b)"></span>B</span>
+        <span><span class="dot" style="background:var(--c)"></span>C</span>
+        <span><span class="dot" style="background:var(--meet);border:1px solid var(--line)"></span>meeting</span>
+        <span><span class="dot" style="background:var(--visited);border:1px solid var(--line)"></span>visited</span>
+      </div>
+    </div>
+
+    <div class="panel right">
+      <dl class="stat" id="stat"></dl>
+      <div class="tablebox">
+        <table id="tbl">
+          <thead><tr><th>Step</th><th>Rounds</th><th>Per.</th><th>Ph.</th>
+            <th style="color:var(--a)">A</th><th style="color:var(--b)">B</th><th style="color:var(--c)">C</th>
+            <th>Move</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Node 0 is the home H. Agents meet only where two share a node:
+      A and B in phase 0, A and C in phases 3 and 4. After 74 steps (start-up and 10 periods) the chain has
+      gone once round the ring.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+const n = 10, T = n;
+const alpha = [0, 1, 1, 2, 2, 2, 1], beta = [0, 0, -1, -1, 0, 0, 0], gamma = [2, 2, 2, 2, 2, 3, 3];
+const startup = [[0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 0, 2]];
+const mod = x => ((x % n) + n) % n;
+const STEPS = 4 + 7 * n + 1;
+
+function pos(s) {
+  if (s < 4) return startup[s];
+  const k = s - 4, p = Math.floor(k / 7), j = k % 7;
+  return [mod(p + alpha[j]), mod(p + beta[j]), mod(p + gamma[j])];
+}
+function info(s) {
+  if (s < 4) return { period: "init", full: "start-up", phase: "–" };
+  const k = s - 4; return { period: Math.floor(k / 7), full: `period ${Math.floor(k / 7)}, phase ${k % 7}`, phase: k % 7 };
+}
+const names = ["A", "B", "C"], colors = ["var(--a)", "var(--b)", "var(--c)"];
+function moveText(s) {
+  const a = pos(s), b = pos(s + 1);
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return `${names[i]}: ${a[i]} → ${b[i]}`;
+  return "none";
+}
+
+// table
+const tbody = document.querySelector("#tbl tbody");
+for (let s = 0; s < STEPS; s++) {
+  const P = pos(s), I = info(s), tr = document.createElement("tr");
+  tr.dataset.s = s;
+  tr.innerHTML = `<td>${s}</td><td>${s * T + 1}–${(s + 1) * T}</td><td>${I.period}</td><td>${I.phase}</td>` +
+    `<td>${P[0]}</td><td>${P[1]}</td><td>${P[2]}</td><td>${moveText(s)}</td>`;
+  tr.addEventListener("click", () => show(s));
+  tbody.appendChild(tr);
+}
+
+// ring
+const svg = document.getElementById("ring"), NS = "http://www.w3.org/2000/svg";
+const cx = 210, cy = 210, R = 148;
+const xy = (v, r = R) => { const a = -Math.PI / 2 + 2 * Math.PI * v / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+function el(tag, attrs, parent = svg) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+el("circle", { cx, cy, r: R, fill: "none", stroke: "var(--line)", "stroke-width": 1.8 });
+const nodeEls = [];
+for (let v = 0; v < n; v++) {
+  const [x, y] = xy(v);
+  nodeEls.push(el("circle", { cx: x, cy: y, r: 22, fill: "var(--node)", stroke: "var(--muted)", "stroke-width": 1.1 }));
+  const [lx, ly] = xy(v, R + 38);
+  el("text", { x: lx, y: ly + 5, "text-anchor": "middle", "font-size": 15, fill: "var(--muted)" }).textContent = v === 0 ? "H = 0" : v;
+}
+const arrow = el("path", { fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-dasharray": "5 4", "marker-end": "url(#m)" });
+const defs = el("defs", {}); const mk = el("marker", { id: "m", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+el("path", { d: "M0,0 L10,5 L0,10 z", fill: "var(--accent)" }, mk);
+const agentEls = names.map((nm, i) => {
+  const g = el("g", {});
+  el("circle", { r: 11, fill: colors[i], stroke: "var(--node)", "stroke-width": 1.8 }, g);
+  const t = el("text", { "text-anchor": "middle", y: 4.5, "font-size": 12.5, "font-weight": 700, fill: "#fff" }, g); t.textContent = nm;
+  return g;
+});
+const centre = el("text", { x: cx, y: cy - 6, "text-anchor": "middle", "font-size": 18, fill: "var(--fg)" });
+const centre2 = el("text", { x: cx, y: cy + 16, "text-anchor": "middle", "font-size": 14, "font-style": "italic", fill: "var(--muted)" });
+
+let cur = 0, timer = null;
+const slider = document.getElementById("slider"); slider.max = STEPS - 1;
+
+function show(s) {
+  cur = Math.max(0, Math.min(STEPS - 1, s)); slider.value = cur;
+  const P = pos(cur), I = info(cur);
+  const visited = new Set(); for (let t = 0; t <= cur; t++) pos(t).forEach(v => visited.add(v));
+  const count = {}; P.forEach(v => count[v] = (count[v] || 0) + 1);
+  nodeEls.forEach((c, v) => c.setAttribute("fill", count[v] > 1 && v !== 0 ? "var(--meet)" : v === 0 ? "var(--home)" : visited.has(v) ? "var(--visited)" : "var(--node)"));
+  const slot = {};
+  P.forEach((v, i) => {
+    const k = slot[v] = (slot[v] || 0) + 1, m = count[v];
+    const [x, y] = xy(v, R - 2);
+    const off = m > 1 ? (k - (m + 1) / 2) * 20 : 0;
+    const a = -Math.PI / 2 + 2 * Math.PI * v / n;
+    agentEls[i].setAttribute("transform", `translate(${x - off * Math.sin(a)},${y + off * Math.cos(a)})`);
+  });
+  const Q = cur + 1 < STEPS ? pos(cur + 1) : P;
+  let mi = -1; for (let i = 0; i < 3; i++) if (P[i] !== Q[i]) mi = i;
+  if (mi >= 0) {
+    const [x1, y1] = xy(P[mi], R + 26), [x2, y2] = xy(Q[mi], R + 26);
+    arrow.setAttribute("d", `M${x1},${y1} A ${R + 26} ${R + 26} 0 0 ${mod(Q[mi] - P[mi]) === 1 ? 1 : 0} ${x2},${y2}`);
+    arrow.setAttribute("stroke", colors[mi]); arrow.style.display = "";
+  } else arrow.style.display = "none";
+  centre.textContent = `step ${cur}`;
+  centre2.textContent = I.full;
+  const meets = []; const by = {}; P.forEach((v, i) => (by[v] = by[v] || []).push(names[i]));
+  for (const v in by) if (by[v].length > 1) meets.push(`${by[v].join(", ")} on ${v}`);
+  const mv = moveText(cur);
+  document.getElementById("bar").innerHTML =
+    `Rounds ${cur * T + 1}–${(cur + 1) * T} · Move <b>${mv}</b> · Visited ${visited.size}/${n}`;
+  document.getElementById("stat").innerHTML =
+    `<dt>Step</dt><dd>${cur} of ${STEPS - 1}</dd>` +
+    `<dt>Rounds</dt><dd>${cur * T + 1} to ${(cur + 1) * T}</dd>` +
+    `<dt>Schedule</dt><dd>${I.full}</dd>` +
+    `<dt>Positions</dt><dd>A ${P[0]}, B ${P[1]}, C ${P[2]}</dd>` +
+    `<dt>Meetings</dt><dd>${meets.length ? meets.join("; ") : "none"}</dd>` +
+    `<dt>Move</dt><dd class="move">${mv}</dd>` +
+    `<dt>Visited</dt><dd>${visited.size} of ${n}</dd>`;
+  document.querySelectorAll("#tbl tbody tr").forEach(tr => tr.classList.toggle("cur", +tr.dataset.s === cur));
+  const row = document.querySelector(`#tbl tbody tr[data-s="${cur}"]`);
+  if (row) { const box = row.closest(".tablebox"); box.scrollTop = row.offsetTop - box.clientHeight / 2; }
+}
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+slider.oninput = () => show(+slider.value);
+document.getElementById("play").onclick = e => {
+  if (timer) { clearInterval(timer); timer = null; e.target.textContent = "Play"; return; }
+  e.target.textContent = "Pause";
+  timer = setInterval(() => { if (cur >= STEPS - 1) show(0); else show(cur + 1); }, 650);
+};
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+show(0);
+
+// Fit embedded iframe height and track parent light/dark theme switches
+if (window.frameElement) {
+  const fit = () => {
+    const m = document.querySelector("main");
+    if (m) window.frameElement.style.height = Math.ceil(m.getBoundingClientRect().height + 4) + "px";
+  };
+  new ResizeObserver(fit).observe(document.querySelector("main"));
+  window.addEventListener("load", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+  try {
+    new MutationObserver(() => window.__syncTheme()).observe(
+      window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ["data-theme"] }
+    );
+  } catch (e) {}
+}
+window.addEventListener("storage", () => window.__syncTheme());
+</script>
+</body>
+</html>

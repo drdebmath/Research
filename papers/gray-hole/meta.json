@@ -1,0 +1,78 @@
+{
+  "title": "A Match Made in Hell: Perpetual Exploration with a Gray Hole and Byzantine Agents",
+  "display": "Perpetual Exploration with a Gray Hole and Byzantine Agents",
+  "headline": "A Gray Hole, Byzantine Agents, and One Adversary Behind Both",
+  "authors": [
+    "Adri Bhattacharya",
+    "Prabhat Kumar Chand",
+    "Partha Sarathi Mandal",
+    "Debasish Pattanayak"
+  ],
+  "status": "arXiv:2611.38443",
+  "arxiv": "2611.38443",
+  "primaryClass": "cs.DC",
+  "updated": "2026-11-28",
+  "tags": [
+    "Mobile agents",
+    "Perpetual exploration",
+    "Gray hole",
+    "Byzantine agents",
+    "Rings"
+  ],
+  "blurb": "Synchronous mobile agents must visit every safe node of an oriented ring infinitely often, although one node, the gray hole, destroys agents in the rounds an adversary chooses, and the same adversary controls up to $f$ Byzantine agents. The paper determines how many agents are necessary and sufficient with whiteboards and face to face, for both known and unknown ring size $n$ — including tight bounds of $2f+3$ with whiteboards and known $n\\ge4$, $3$ honest agents face to face for known $n\\ge4$, and $5$ honest agents face to face for unknown $n$.",
+  "dek": "How many mobile agents does perpetual exploration of a ring need when one adversary controls both a gray hole and up to $f$ Byzantine agents?",
+  "bound": "2f+3",
+  "unit": "agents are necessary and sufficient with whiteboards and known $n\\ge4$; face to face, $3$ honest agents suffice for known $n\\ge4$ and $5$ for unknown $n$",
+  "results": [
+    "In the whiteboard model with known $n\\ge4$, $2f+3$ agents are necessary and sufficient; on the triangle ($n=3$), $2f+2$ agents are necessary and sufficient.",
+    "In the whiteboard model with unknown $n$, $3f+3$ or fewer agents do not suffice, whereas $3f+5$ agents suffice.",
+    "In the face-to-face model with known $n\\ge4$, $2f+2$ or fewer agents do not suffice and $3f+3$ agents suffice. For honest agents ($f=0$), three agents are necessary and sufficient, improving the previous bound of four agents (Bhattacharya et al., DISC 2025). On rings of four or five nodes, five agents tolerate one Byzantine agent, which is optimal.",
+    "In the face-to-face model with unknown $n$ and honest agents ($f=0$), exactly five agents are necessary and sufficient — two more than for known $n\\ge4$.",
+    "In the face-to-face model with unknown $n$ and up to $f$ Byzantine agents, $3f+3$ or fewer agents do not suffice (so $\\max\\{5,3f+4\\}$ are necessary), whereas $5f+5$ agents suffice."
+  ],
+  "abstract": "Mobile agents can monitor a network by revisiting its nodes to assess changing local conditions. We study how a team of such agents can monitor a ring with at most $f$ Byzantine agents, which are controlled by an adversary and may deviate arbitrarily from the algorithm; the other agents are honest. The agents act in common rounds, agree on a clockwise direction, and start together at a safe home node. The ring has one gray hole, a node that the same adversary may activate in any round to destroy every honest agent on it; all other nodes are safe. The goal of perpetual exploration is that every safe node is visited infinitely often by at least one honest agent. A Byzantine agent can deliberately fail to return, and its absence is then indistinguishable from the destruction of an honest agent. We consider the whiteboard model, in which agents communicate through whiteboards at the nodes, and the face-to-face model, in which agents communicate only when they meet. In the whiteboard model, $2f+3$ agents are necessary and sufficient when the ring size $n\\ge4$ is known. On a triangle ($n=3$), $2f+2$ agents are necessary and sufficient. When $n$ is unknown, $3f+3$ or fewer agents do not suffice, whereas $3f+5$ agents suffice. In the face-to-face model, $2f+2$ or fewer agents do not suffice for $n\\ge4$, whereas $3f+3$ agents suffice when $n$ is known. For $f=0$ and known $n\\ge4$, three agents are necessary and sufficient, improving the previous upper bound of four agents of Bhattacharya et al. [DISC 2025]. On known rings of four or five nodes, five agents tolerate one Byzantine agent, which is optimal. When $n$ is unknown and all agents are honest, five agents are necessary and sufficient — two more than for known $n\\ge4$. Finally, with up to $f$ Byzantine agents and unknown $n$, $3f+3$ or fewer agents do not suffice, whereas $5f+5$ agents suffice.",
+  "hero": "figures/hero-two-executions.svg",
+  "heroAlt": "Two copies of a path of four nodes u, v, w, x, side by side. In the left copy, execution I1, node v is gray: it is the gray hole. In the right copy, execution I2, node w is gray. In both copies an arrow labelled M points from v to w, an arrow labelled X points from x to w, and an unlabelled arrow points from u to v. The agents that stay away from v cannot tell the two executions apart.",
+  "figures": [
+    {
+      "file": "figures/two-executions.svg",
+      "caption": "The two executions of the lower bound for known $n$ with whiteboards. The gray node is the gray hole: $v$ in $I_1$ and $w$ in $I_2$. The agents of $M$ are scheduled to enter the unvisited node $w$ from $v$. They are destroyed at $v$ before moving in $I_1$, and upon entering $w$ in $I_2$. The left arrow shows later visits to $v$. The agents of $X$ are scheduled to enter $w$ from $x$ in the same round as $M$. Each agent shown on the two outer arrows is destroyed in one execution. In the other, it is Byzantine and stops moving without writing any new records. Thus, all whiteboards except that of $v$ have the same records in both executions."
+    },
+    {
+      "file": "figures/three-rings.svg",
+      "caption": "The three executions of the lower bound for unknown $n$ with whiteboards, for general $d$, with clockwise to the right of $H$. Gray nodes mark the gray hole, and double borders mark $z$. Each dotted path has $d-1$ edges and $d-2$ omitted internal nodes. One more solid edge leads to $z$, giving counterclockwise distance $d$ from $H$ in every ring."
+    },
+    {
+      "file": "figures/schedule.svg",
+      "caption": "The schedule of the whiteboard algorithm on a ten-node ring with five agents, without missed returns. (a) Trip $j$ goes $j$ edges clockwise and back. (b) In a stage, all agents perform trip $1$ in identifier order, then trip $2$, and so on. (c) Stage $k$ consists of trips $1,\\ldots,k$, and after stage $n-1=9$, a new epoch starts."
+    },
+    {
+      "file": "figures/chain-period.svg",
+      "caption": "Period $p$ of the three-agent face-to-face algorithm: row $j$ is step $4+7p+j$ on nodes $p-1,\\ldots,p+3$. Shaded circles are meetings; arrows are the moves ending each step of $T=n$ rounds; the dashed arrow starts period $p+1$."
+    },
+    {
+      "file": "figures/double-loss.svg",
+      "caption": "The gray hole $4$ destroys $A$ and $B$ together. $C$ misses $A$ on $6$, has candidates $4$ and $5$, and walks to $3$ (dashed), where $B$ is missing. Only $4$ is a candidate for both $A$ and $B$."
+    },
+    {
+      "file": "figures/escorted-probe.svg",
+      "caption": "An escorted probe on a ring of four or five nodes; time runs from top to bottom. The prober $p$ visits $z$ alone, while both agents stand on $w$ in exactly the same rounds."
+    },
+    {
+      "file": "figures/three-rings-f2f.svg",
+      "caption": "The three rings in the proof that four honest agents do not suffice in the face-to-face model when $n$ is unknown, with clockwise to the right of $H$. Dark-gray nodes mark the gray hole. The remaining at most two agents have identical views in $R_1$, $R_2$ and $R_3$: moving from $H$ to $v$ is safe only in $R_2$, entering $c_d$ is safe only in $R_3$, and both lead into the gray hole in $R_1$."
+    },
+    {
+      "file": "figures/tight-period.svg",
+      "caption": "Period $p$ of the four-round tight chain used by the five-agent algorithm for unknown $n$. Agent $A$ (solid) relays between $B$ (dashed) behind and $C$ (double) ahead; every forward departure is observed at the departure node by a partner."
+    }
+  ],
+  "pdf": "paper.pdf",
+  "simulator": "simulator.html",
+  "links": [
+    {
+      "label": "arXiv",
+      "href": "https://arxiv.org/abs/2611.38443"
+    }
+  ]
+}

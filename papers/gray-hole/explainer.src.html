@@ -1,0 +1,99 @@
+<p>A team of mobile agents that monitors a network cannot visit each node once and stop. To see changes, the agents must come back to every node again and again, a task called <em>perpetual exploration</em>. The task becomes hard when a node can destroy the agents that stand on it, and harder still when some of the agents cannot be trusted. This paper studies both faults together, on an oriented ring, and determines how many agents are needed with whiteboards and in the face-to-face model, for both known and unknown ring size $n$.</p>
+
+<h2>From black holes to gray holes</h2>
+
+<p>The classical faulty node is the <em>black hole</em>, which destroys every agent that enters it and leaves no trace. Work on black holes, introduced by <a href="https://debasishpattanayak.com/mobility-matters/#/references/Dobrev2007Ring">Dobrev et al. (2007)</a>, rests on one fact: a black hole never spares a visitor. A single safe return proves that a node is safe.</p>
+
+<p>A <em>gray hole</em> — introduced by <a href="https://doi.org/10.1007/978-3-642-13284-1_13">Královič and Miklík (2010)</a> and studied for periodic data retrieval by <a href="https://doi.org/10.1016/j.tcs.2015.09.019">Bampas et al. (2015)</a> — removes this fact. In each round, an adversary decides whether the gray hole is active. An active gray hole destroys every honest agent on it, while an inactive one behaves like a safe node. A node that an agent has visited safely may destroy it on a later visit, so a safe return proves nothing.</p>
+
+<h2>What Byzantine agents add</h2>
+
+<p>In this paper, up to $f$ of the agents are <em>Byzantine</em>: they may deviate arbitrarily from the algorithm, and the same adversary controls both the Byzantine agents and the gray hole. Following <a href="https://debasishpattanayak.com/mobility-matters/#/references/DiLuna2025Byzantine">Di Luna et al. (2025)</a>, the Byzantine agents are weakly Byzantine, so they cannot forge another agent's identifier. Even so, the adversary can keep the gray hole inactive whenever a Byzantine agent visits it, so that the Byzantine agent passes unharmed and later claims the node is safe. And an honest agent that does not return on time may have been destroyed, while a Byzantine agent can stay away on purpose.</p>
+
+<blockquote class="pull">A Byzantine agent can stay away on purpose, so a single missed return proves nothing.</blockquote>
+
+<aside class="note"><b>Model</b> The network is an oriented ring of $n \ge 3$ nodes. All agents start together at a safe home node $H$ and move in synchronous rounds, at most one edge per round. One node other than $H$ is the gray hole, and its location never changes. At most $f$ agents are Byzantine, and every agent knows $f$. No agent can forge the identifier of another agent, so among $f+1$ distinct agents at least one is honest. Perpetual exploration requires that honest agents visit every safe node infinitely often. The cost of an algorithm is the total team size, Byzantine agents included.</aside>
+
+<h2>Two ways to communicate</h2>
+
+<p>In the <em>whiteboard</em> model, every node has an append-only whiteboard, and the agents communicate only through the authenticated records they write there. Every activation of the gray hole also erases its whiteboard.</p>
+
+<p>In the <em>face-to-face</em> model, there are no whiteboards. Agents exchange messages only when they stand on the same node. A destroyed agent leaves no trace, and the only sign of a destruction is a <em>missed meeting</em>, which only the agent that expected the missing partner notices.</p>
+
+<h2>The results</h2>
+
+<p>The table gives the number of agents that are necessary and the number that suffice in each setting; shaded rows mark optimal (tight) bounds. Full proofs are in the <a href="paper.pdf">paper</a>.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Model</th><th>Ring size</th><th>Byzantine</th><th>Necessary</th><th>Sufficient</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="tight"><td>Whiteboard</td><td>$n=3$</td><td>$f$</td><td><b>$2f+2$</b></td><td><b>$2f+2$</b></td><td>optimal</td></tr>
+<tr class="tight"><td>Whiteboard</td><td>known, $n \ge 4$</td><td>$f$</td><td><b>$2f+3$</b></td><td><b>$2f+3$</b></td><td>optimal</td></tr>
+<tr><td>Whiteboard</td><td>unknown</td><td>$f$</td><td>$3f+4$</td><td>$3f+5$</td><td>gap of $1$</td></tr>
+<tr class="tight"><td>Face-to-face</td><td>$n=3$</td><td>$f$</td><td><b>$2f+2$</b></td><td><b>$2f+2$</b></td><td>optimal</td></tr>
+<tr class="tight"><td>Face-to-face</td><td>known, $n \ge 4$</td><td>$0$</td><td><b>$3$</b></td><td><b>$3$</b></td><td>optimal</td></tr>
+<tr><td>Face-to-face</td><td>known, $n \ge 4$</td><td>$f$</td><td>$2f+3$</td><td>$3f+3$</td><td>gap</td></tr>
+<tr><td>Face-to-face</td><td>known, $n \in \{4,5\}$</td><td>$f$</td><td>$2f+3$</td><td>$\lceil 5(f+1)/2 \rceil$</td><td>optimal for $f \le 1$</td></tr>
+<tr class="tight"><td>Face-to-face</td><td>unknown</td><td>$0$</td><td><b>$5$</b></td><td><b>$5$</b></td><td>optimal</td></tr>
+<tr><td>Face-to-face</td><td>unknown</td><td>$f$</td><td>$\max\{5,\,3f+4\}$</td><td>$5f+5$</td><td>gap</td></tr>
+</tbody>
+</table></div>
+
+<p>For honest agents with whiteboards and known $n$, <a href="https://debasishpattanayak.com/mobility-matters/#/references/Goswami2025Perpetual">Goswami et al. (2024)</a> showed that three agents are necessary and sufficient. Any algorithm for $k$ honest agents tolerates $f$ Byzantine agents with $k(f+1)$ agents: the team splits into $f+1$ independent groups, at least one of which is entirely honest. That baseline gives $3f+3$ agents with whiteboards and known $n$, and $5f+5$ with whiteboards and unknown $n$; the paper improves both to $2f+3$ and $3f+5$.</p>
+
+<h2>Why $2f+2$ agents are not enough</h2>
+
+<p>The lower bounds build executions that look identical to the surviving honest agents while placing the gray hole on different nodes.</p>
+
+<figure><img class="figimg" src="figures/two-executions.svg" alt="Two rows, each a path of nodes u, v, w, x. In the first row v is the gray hole, in the second row w is."><figcaption>The two executions. The gray node is the gray hole. The agents of $M$ are destroyed at $v$ before moving in $I_1$, and upon entering $w$ in $I_2$.</figcaption></figure>
+
+<p>Take the whiteboard model with known $n \ge 4$, and consider the first move from a node $v \ne H$ to an unvisited node $w$. The agent may be destroyed at $v$ before leaving, or at $w$ upon arrival. In either case it leaves no record at $w$. The adversary can keep all whiteboards except that of $v$ identical in both executions, so the remaining agents must visit $v$ to tell them apart.</p>
+
+<p>If $v$ is the gray hole, every such visitor is destroyed. If $v$ is safe, the adversary can instead choose each visitor to be Byzantine from the start, and the visitor stops moving and writing at $v$. The agents outside $v$ cannot distinguish a stopped visitor from a destroyed one. If at most $f$ additional agents visit $v$, all of them could be Byzantine when $v$ is safe, and no honest agent visits $v$ again. Hence at least $f+1$ additional agents must visit $v$. When $v$ is the gray hole, these agents and the first agent are all destroyed. With $2f+2$ agents in total, at most $f$ remain, and all could be Byzantine.</p>
+
+<div class="result"><b>Theorem (whiteboards, known size).</b> On an oriented ring with $n \ge 4$ nodes and a gray hole, no deterministic algorithm solves perpetual exploration with at most $2f+2$ agents, at most $f$ of which are Byzantine, even if the agents know $n$. With $2f+3$ agents, the paper's algorithm solves it.</div>
+
+<p>The matching algorithm sends agents out from $H$ one at a time, on <em>trips</em> of growing length with fixed return deadlines. An honest agent that finds one of its own records missing identifies that node as the gray hole. And when $f+1$ distinct agents miss their returns on the same trip, at least one of them is honest and was destroyed. At most $f+2$ honest agents are destroyed in total, so with $2f+3$ agents an honest agent survives and runs the omission tour. For unknown $n$, running the schedule in both directions gives $3f+5$ agents against a three-ring lower bound of $3f+4$.</p>
+
+<h2>Three agents face to face for known size</h2>
+
+<p>For honest agents in the face-to-face model with known $n$, <a href="https://debasishpattanayak.com/mobility-matters/#/references/Goswami2025Perpetual">Goswami et al. (2024)</a> showed that three agents are necessary and five suffice. <a href="https://debasishpattanayak.com/mobility-matters/#/references/Bhattacharya2025Perpetual">Bhattacharya et al. (2025)</a> lowered the upper bound to four and asked whether three suffice. They do.</p>
+
+<p>A missed meeting tells an agent that the gray hole has destroyed its partner. But the third agent has seen nothing and may be about to step onto the gray hole. The algorithm therefore slows the agents down: each <em>step</em> lasts $n$ rounds, and one agent is scheduled to move in the final round. An agent that misses a meeting leaves at once, takes the long way around the ring if needed, and reaches the third agent before it moves again.</p>
+
+<figure class="wide"><iframe class="simframe" src="simulator.html?embed=1" title="Interactive simulator of the three-agent face-to-face chain on a ten-node ring"></iframe><figcaption>Interactive route of the three-agent chain on a ten-node ring without a gray hole: four start-up steps followed by seven-step periods of $T=n=10$ rounds each. Use Play, the slider, or the arrow keys to step through, or <a href="simulator.html">open full page</a>.</figcaption></figure>
+
+<p>The three agents $A$, $B$, $C$ move around the ring as a short <em>chain</em>, like an inchworm. After four start-up steps, $A$ and $B$ stand on node $0$ and $C$ on node $2$. Each <em>period</em> consists of seven steps that advance this configuration one node clockwise, taking $7n$ rounds. The meeting places ensure that at most two adjacent nodes are ever <em>candidates</em> for the gray hole, and the third agent never waits on a candidate.</p>
+
+<figure class="small"><img class="figimg" src="figures/double-loss.svg" alt="A ten-node ring with node 4 black and node 5 gray, and a dashed arrow from node 6 clockwise around the ring to node 3."><figcaption>The gray hole $4$ destroys $A$ and $B$ together. $C$ misses $A$ on $6$, has candidates $4$ and $5$, and walks to $3$ (dashed), where $B$ is missing. Only $4$ is a candidate for both $A$ and $B$.</figcaption></figure>
+
+<p>When the detector reaches the third agent, the two survivors merge their histories. If one candidate $g$ remains, both walk the <em>omission tour</em> of $g$: back and forth along the other $n-1$ nodes, never entering $g$. If two candidates $g_1$ and $g_2$ remain, one survivor walks the omission tour of $g_1$ and the other that of $g_2$, so one avoids the gray hole forever. If the third agent is also missing, intersecting the two candidate sets pins down the gray hole uniquely.</p>
+
+<div class="result"><b>Theorem (face to face, known size).</b> Three honest agents are necessary and sufficient for perpetual exploration in the face-to-face model on every oriented ring of known size $n \ge 4$. With up to $f$ Byzantine agents, $3f+3$ agents suffice, and on rings of four or five nodes five agents tolerate one Byzantine agent, which is optimal.</div>
+
+<h2>Unknown ring size: why five honest agents are needed</h2>
+
+<p>Without knowing $n$, agents know neither how long a slowed step must last nor how long a warning walk around the ring takes. Does the unknown ring size actually force more agents? In the face-to-face model, the answer is yes — by exactly two honest agents.</p>
+
+<figure class="wide"><img class="figimg" src="figures/three-rings-f2f.svg" alt="Three rings R1, R2, R3 with home node H at top and dark-gray gray holes placed at c_d = v in R1, c_d = w in R2, and c_{d+1} = v in R3."><figcaption>The three rings proving four honest agents do not suffice without knowing $n$. The remaining at most two survivors see identical local views in $R_1$, $R_2$ and $R_3$: moving from $H$ to $v$ is safe only in $R_2$, entering $c_d$ is safe only in $R_3$, and both kill in $R_1$.</figcaption></figure>
+
+<p>With four honest agents, the adversary arranges a destruction on the first move two hops from $H$ and, if the survivors instead explore counterclockwise, a second destruction at distance $d$ on the far side. Changing the ring size between $d+1$ and $d+2$ changes which node is the gray hole without altering what the surviving two agents have seen. In the resulting three rings $R_1$, $R_2$ and $R_3$, every boundary move that could distinguish the rings enters the gray hole in at least one ring, so perpetual exploration fails in one of them.</p>
+
+<p>Five honest agents overcome this barrier without any warning walk around the ring. Two agents wait at $H$ while three agents walk clockwise in a four-round <em>tight chain</em>: $C$ stays ahead, $B$ stays behind, and $A$ shuttles between them so that every forward move begins in the presence of a partner.</p>
+
+<figure class="wide"><img class="figimg" src="figures/tight-period.svg" alt="Five rows showing rounds 1 to 4 of period p and the start of period p+1 on nodes p, p+1, p+2, with A moving between B and C and advancing the chain by one node every four rounds."><figcaption>Period $p$ of the four-round tight chain. Agent $A$ (solid) relays between $B$ (dashed) behind and $C$ (double) ahead; every forward departure is witnessed by a partner at the start of the round.</figcaption></figure>
+
+<p>When the gray hole strikes the tight chain, at most two of its three agents are destroyed, and every survivor exits on a safe node. A survivor on the far side walks onward to $H$ along safe nodes, learns $n$ by counting its moves, and carries at most two adjacent candidates; with the two agents waiting at $H$, both omission tours can be covered. A survivor on the home side identifies the gray hole's clockwise distance $g$ exactly and returns to $H$, where it teams up with the two waiting agents to launch a second tight chain counterclockwise; finding the gray hole at counterclockwise distance $h$ reveals $n = g + h$ and starts the omission tour.</p>
+
+<div class="result"><b>Theorem (face to face, unknown size).</b> When $n$ is unknown and all agents are honest, five agents are necessary and sufficient in the face-to-face model — two more than for known $n \ge 4$. With up to $f$ Byzantine agents, $3f+3$ or fewer agents do not suffice, whereas $f+1$ independent groups of five give $5f+5$ agents.</div>
+
+<p>The $5f+5$ bound improves on the $8f+8$ baseline from running the four-agent path algorithm of <a href="https://debasishpattanayak.com/mobility-matters/#/references/Bhattacharya2025Perpetual">Bhattacharya et al. (2025)</a> once in each direction, while the whiteboard three-ring argument carries over to prove that at least $\max\{5, 3f+4\}$ agents are necessary.</p>
+
+<h2>What remains open</h2>
+
+<ul>
+<li><b>Whiteboard, unknown $n$:</b> does $3f+4$ suffice, or does the four-honest-agent lower bound from the face-to-face model carry over to whiteboards (which would close $f=0$ at five)?</li>
+<li><b>Face-to-face, known $n \ge 4$:</b> the minimum team size lies between $2f+3$ and $3f+3$; for $n \ge 6$, whether five agents suffice for $f=1$ remains open.</li>
+<li><b>Face-to-face, unknown $n$ and $f \ge 1$:</b> the minimum lies between $3f+4$ and $5f+5$; allowing agents to cooperate across groups is a natural route to narrowing this gap.</li>
+<li><b>Stronger gray holes and other topologies:</b> the whiteboard algorithms assume every activation erases the gray hole's whiteboard. The Byzantine black hole of <a href="https://debasishpattanayak.com/mobility-matters/#/references/Goswami2025Perpetual">Goswami et al. (2024)</a>, which may keep its whiteboard, along with scattered starts, general graphs, and time or memory bounds, remain open.</li>
+</ul>
